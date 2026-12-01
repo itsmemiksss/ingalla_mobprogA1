@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class CommentSection extends StatefulWidget {
@@ -9,8 +8,7 @@ class CommentSection extends StatefulWidget {
 }
 
 class _CommentSectionState extends State<CommentSection> {
-  final TextEditingController _commentController =
-      TextEditingController();
+  final TextEditingController _commentController = TextEditingController();
 
   final List<String> _comments = [];
 
@@ -64,21 +62,14 @@ class _CommentSectionState extends State<CommentSection> {
                   onSubmitted: (_) => _addComment(),
                 ),
               ),
-              IconButton(
-                onPressed: _addComment,
-                icon: const Icon(Icons.send),
-              ),
+              IconButton(onPressed: _addComment, icon: const Icon(Icons.send)),
             ],
           ),
         ),
 
         ..._comments.map(
           (comment) => Padding(
-            padding: const EdgeInsets.only(
-              left: 55,
-              top: 10,
-              right: 12,
-            ),
+            padding: const EdgeInsets.only(left: 55, top: 10, right: 12),
             child: Text(comment),
           ),
         ),

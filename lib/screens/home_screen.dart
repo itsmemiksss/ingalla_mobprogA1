@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:ingalla_mobprog/constants.dart';
 import 'package:ingalla_mobprog/screens/newsfeed_screen.dart';
 import 'package:ingalla_mobprog/screens/notifications_screen.dart';
+import 'package:ingalla_mobprog/screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,74 +12,70 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
+  int selectedIndex = 0;
 
-  final PageController _pageController = PageController();
+  final PageController pageController = PageController();
 
-  final List<String> _titles = [
+  final List<String> titles = [
     'Facebook',
     'Notifications',
-    'Profile',
+    'Mico Ingalla',
   ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-
-    _pageController.jumpToPage(index);
-  }
 
   @override
   void dispose() {
-    _pageController.dispose();
+    pageController.dispose();
     super.dispose();
+  }
+
+  void onTapped(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+
+    pageController.jumpToPage(index);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appBackground,
+      backgroundColor: Colors.white,
 
-      // Dynamic AppBar
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 2,
         title: Text(
-          _titles[_selectedIndex],
+          titles[selectedIndex],
           style: const TextStyle(
-            color: fbPrimary,
+            color: Color(0xFF1877F2),
             fontSize: 25,
             fontWeight: FontWeight.bold,
           ),
         ),
       ),
 
-      // Page Navigation
       body: PageView(
-        controller: _pageController,
+        controller: pageController,
+        onPageChanged: (index) {
+          setState(() {
+            selectedIndex = index;
+          });
+        },
         children: const [
           NewsfeedScreen(),
           NotificationScreen(),
           ProfileScreen(),
         ],
-        onPageChanged: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
       ),
 
-      // Bottom Navigation
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: fbPrimary,
+        currentIndex: selectedIndex,
+        onTap: onTapped,
+        selectedItemColor: const Color(0xFF1877F2),
         unselectedItemColor: Colors.grey,
         showSelectedLabels: false,
         showUnselectedLabels: false,
+        type: BottomNavigationBarType.fixed,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
@@ -91,40 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// Profile Screen
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircleAvatar(
-            radius: 40,
-            child: Icon(Icons.person, size: 45),
-          ),
-          SizedBox(height: 15),
-          Text(
-            'My Profile',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          SizedBox(height: 5),
-          Text(
-            'Welcome to MySocial!',
-            style: TextStyle(color: Colors.grey),
+            label: 'Mico Ingalla',
           ),
         ],
       ),
