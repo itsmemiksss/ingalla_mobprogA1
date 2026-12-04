@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:ingalla_mobprog/widgets/notification.dart';
 
@@ -7,126 +6,42 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, String>> notifications = [
-      {
-        'name': 'Test',
-        'post': 'Post',
-        'description': 'Description',
-      },
-      {
-        'name': 'Cyrus Robles',
-        'post': 'New Post',
-        'description': 'Cyrus shared a new post.',
-      },
-      {
-        'name': 'Roben Juanatas',
-        'post': 'Photo',
-        'description': 'Roben uploaded a new photo.',
-      },
-      {
-        'name': 'Lego Spider-Man',
-        'post': 'Status Update',
-        'description': 'Shared a new status update.',
-      },
-      {
-        'name': 'Lego Batman',
-        'post': 'Post',
-        'description': 'Batman shared a new post.',
-      },
-      {
-        'name': 'Peter Parker',
-        'post': 'Photo',
-        'description': 'Peter uploaded a photo.',
-      },
-      {
-        'name': 'Bruce Wayne',
-        'post': 'Status Update',
-        'description': 'Bruce updated his status.',
-      },
-      {
-        'name': 'Tony Stark',
-        'post': 'New Post',
-        'description': 'Tony shared something new.',
-      },
-      {
-        'name': 'Steve Rogers',
-        'post': 'Post',
-        'description': 'Steve shared a new post.',
-      },
-      {
-        'name': 'Natasha Romanoff',
-        'post': 'Photo',
-        'description': 'Natasha uploaded a photo.',
-      },
-      {
-        'name': 'Thor Odinson',
-        'post': 'Status Update',
-        'description': 'Thor shared a status update.',
-      },
-      {
-        'name': 'Wanda Maximoff',
-        'post': 'New Post',
-        'description': 'Wanda created a new post.',
-      },
-      {
-        'name': 'Clint Barton',
-        'post': 'Photo',
-        'description': 'Clint shared a new photo.',
-      },
-      {
-        'name': 'Sam Wilson',
-        'post': 'Post',
-        'description': 'Sam shared a new post.',
-      },
-      {
-        'name': 'Bucky Barnes',
-        'post': 'Status Update',
-        'description': 'Bucky updated his status.',
-      },
-      {
-        'name': 'Doctor Strange',
-        'post': 'New Post',
-        'description': 'Strange shared a new post.',
-      },
-      {
-        'name': 'Carol Danvers',
-        'post': 'Photo',
-        'description': 'Carol uploaded a new photo.',
-      },
-      {
-        'name': 'Black Panther',
-        'post': 'Post',
-        'description': 'Wakanda forever!',
-      },
-      {
-        'name': 'Scott Lang',
-        'post': 'Status Update',
-        'description': 'Scott shared a status update.',
-      },
-      {
-        'name': 'Peter Quill',
-        'post': 'New Post',
-        'description': 'Peter shared a new post.',
-      },
+    final notifications = [
+      ['Test', 'Post', 'Description'],
+      ['Cyrus Robles', 'New Post', 'Shared a new post.'],
+      ['Roben Juanatas', 'Photo', 'Uploaded a new photo.'],
+      ['Lego Spider-Man', 'Status', 'Shared a status update.'],
+      ['Lego Batman', 'Post', 'Shared a new post.'],
+      ['Peter Parker', 'Photo', 'Uploaded a photo.'],
+      ['Bruce Wayne', 'Status', 'Updated his status.'],
+      ['Tony Stark', 'New Post', 'Shared something new.'],
+      ['Steve Rogers', 'Post', 'Shared a new post.'],
+      ['Natasha Romanoff', 'Photo', 'Uploaded a photo.'],
+      ['Thor Odinson', 'Status', 'Shared a status update.'],
+      ['Wanda Maximoff', 'New Post', 'Created a new post.'],
+      ['Clint Barton', 'Photo', 'Shared a new photo.'],
+      ['Sam Wilson', 'Post', 'Shared a new post.'],
+      ['Bucky Barnes', 'Status', 'Updated his status.'],
+      ['Doctor Strange', 'New Post', 'Shared a new post.'],
+      ['Carol Danvers', 'Photo', 'Uploaded a new photo.'],
+      ['Black Panther', 'Post', 'Wakanda forever!'],
+      ['Scott Lang', 'Status', 'Shared a status update.'],
+      ['Peter Quill', 'New Post', 'Shared a new post.'],
     ];
 
     return ListView.builder(
       itemCount: notifications.length,
       itemBuilder: (context, index) {
-        final notification = notifications[index];
+        final item = notifications[index];
 
         return Column(
           children: [
             NotificationWidget(
-              name: notification['name']!,
-              post: notification['post']!,
-              description: notification['description']!,
+              name: item[0],
+              post: item[1],
+              description: item[2],
             ),
-            const Divider(
-              height: 1,
-              thickness: 0.5,
-              color: Colors.grey,
-            ),
+            const Divider(height: 1, color: Color(0xFFE0E0E0)),
           ],
         );
       },
