@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:ingalla_mobprog/screens/detail_screen.dart';
 
 class NotificationWidget extends StatelessWidget {
   final String name;
@@ -6,16 +8,25 @@ class NotificationWidget extends StatelessWidget {
   final String description;
   final String avatarImage;
 
+  // Details passed to DetailScreen
+  final String postContent;
+  final String date;
+  final int numOfLikes;
+  final String imageUrl;
+
   const NotificationWidget({
     super.key,
     required this.name,
     required this.post,
     required this.description,
     this.avatarImage = '',
+    this.postContent = '',
+    this.date = '',
+    this.numOfLikes = 0,
+    this.imageUrl = '',
   });
 
   Widget buildAvatar() {
-    // Empty image: show default person icon
     if (avatarImage.isEmpty) {
       return const CircleAvatar(
         radius: 22,
@@ -24,38 +35,42 @@ class NotificationWidget extends StatelessWidget {
       );
     }
 
-    // Online image
-    if (avatarImage.startsWith('http')) {
-      return CircleAvatar(
-        radius: 22,
-        backgroundColor: const Color(0xFFE4E6EB),
-        child: ClipOval(
-          child: Image.network(
+    final image = avatarImage.startsWith('http')
+        ? Image.network(
             avatarImage,
             width: 44,
             height: 44,
             fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) {
-              return const Icon(Icons.person, color: Colors.black);
-            },
-          ),
-        ),
-      );
-    }
+            errorBuilder: (context, error, stackTrace) =>
+                const Icon(Icons.person, color: Colors.black),
+          )
+        : Image.asset(
+            avatarImage,
+            width: 44,
+            height: 44,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) =>
+                const Icon(Icons.person, color: Colors.black),
+          );
 
-    // Local asset image
     return CircleAvatar(
       radius: 22,
       backgroundColor: const Color(0xFFE4E6EB),
-      child: ClipOval(
-        child: Image.asset(
-          avatarImage,
-          width: 44,
-          height: 44,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return const Icon(Icons.person, color: Colors.black);
-          },
+      child: ClipOval(child: image),
+    );
+  }
+
+  void openDetailScreen(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: name,
+          postContent: postContent,
+          date: date,
+          numOfLikes: numOfLikes,
+          imageUrl: imageUrl,
+          profileImageUrl: avatarImage,
         ),
       ),
     );
@@ -63,51 +78,49 @@ class NotificationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.white,
-      padding: const EdgeInsets.all(15),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          buildAvatar(),
-
-          const SizedBox(width: 12),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+    return InkWell(
+      onTap: () => openDetailScreen(context),
+      child: Container(
+        color: Colors.white,
+        padding: const EdgeInsets.all(15),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            buildAvatar(),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
-                ),
-
-                Text(
-                  'Posted: $post',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Colors.black,
+                  Text(
+                    'Posted: $post',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.black,
+                    ),
                   ),
-                ),
-
-                Text(
-                  description,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontStyle: FontStyle.italic,
-                    color: Colors.black87,
+                  Text(
+                    description,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontStyle: FontStyle.italic,
+                      color: Colors.black87,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-
-          const Icon(Icons.more_horiz, color: Colors.black),
-        ],
+            const Icon(Icons.more_horiz, color: Colors.black),
+          ],
+        ),
       ),
     );
   }

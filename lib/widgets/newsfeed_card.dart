@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 import 'package:ingalla_mobprog/constants.dart';
+import 'package:ingalla_mobprog/screens/detail_screen.dart';
 
 class NewsfeedCard extends StatefulWidget {
   final String userName;
@@ -45,6 +47,23 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
     });
   }
 
+  // OPEN DETAIL SCREEN
+  void openDetailScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: widget.userName,
+          postContent: widget.postContent,
+          date: widget.date,
+          numOfLikes: widget.numOfLikes + (isLiked ? 1 : 0),
+          imageUrl: widget.postImage ?? '',
+          profileImageUrl: widget.profileImage ?? '',
+        ),
+      ),
+    );
+  }
+
   // PROFILE IMAGE
   Widget buildProfileImage() {
     if (widget.profileImage == null ||
@@ -76,17 +95,13 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             height: 44,
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
-              return CircleAvatar(
-                radius: 22,
-                backgroundColor: fbPrimary,
-                child: Text(
-                  widget.userName.isNotEmpty
-                      ? widget.userName[0].toUpperCase()
-                      : '?',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+              return Text(
+                widget.userName.isNotEmpty
+                    ? widget.userName[0].toUpperCase()
+                    : '?',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
                 ),
               );
             },
@@ -106,17 +121,13 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
           height: 44,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
-            return CircleAvatar(
-              radius: 22,
-              backgroundColor: fbPrimary,
-              child: Text(
-                widget.userName.isNotEmpty
-                    ? widget.userName[0].toUpperCase()
-                    : '?',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
+            return Text(
+              widget.userName.isNotEmpty
+                  ? widget.userName[0].toUpperCase()
+                  : '?',
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
               ),
             );
           },
@@ -165,8 +176,6 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
         width: double.infinity,
         height: 280,
         fit: BoxFit.cover,
-
-        // LOADING INDICATOR
         loadingBuilder: (context, child, loadingProgress) {
           if (loadingProgress == null) {
             return child;
@@ -186,8 +195,6 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             ),
           );
         },
-
-        // ERROR HANDLING
         errorBuilder: (context, error, stackTrace) {
           return imageFallback();
         },
@@ -227,91 +234,92 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // USER INFORMATION
-            Row(
-              children: [
-                buildProfileImage(),
-
-                const SizedBox(width: 10),
-
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            // CLICKABLE POST CONTENT
+            InkWell(
+              onTap: openDetailScreen,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // USER INFORMATION
+                  Row(
                     children: [
-                      Text(
-                        widget.userName,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black,
+                      buildProfileImage(),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.userName,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  widget.date,
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                const Icon(
+                                  Icons.public,
+                                  size: 12,
+                                  color: Colors.grey,
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
-
-                      Row(
-                        children: [
-                          Text(
-                            widget.date,
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: Colors.grey,
-                            ),
-                          ),
-
-                          const SizedBox(width: 4),
-
-                          const Icon(
-                            Icons.public,
-                            size: 12,
-                            color: Colors.grey,
-                          ),
-                        ],
-                      ),
+                      const Icon(Icons.more_horiz),
                     ],
                   ),
-                ),
 
-                const Icon(Icons.more_horiz),
-              ],
-            ),
+                  const SizedBox(height: 12),
 
-            const SizedBox(height: 12),
-
-            // POST CONTENT
-            Text(
-              widget.postContent,
-              style: const TextStyle(
-                fontSize: 12,
-                color: Colors.black,
-              ),
-            ),
-
-            // OPTIONAL IMAGE OR PLACEHOLDER
-            if (widget.postImage != null &&
-                widget.postImage!.isNotEmpty) ...[
-              const SizedBox(height: 10),
-
-              ClipRRect(
-                borderRadius: BorderRadius.circular(5),
-                child: buildPostImage(),
-              ),
-            ] else if (widget.showPlaceholder) ...[
-              const SizedBox(height: 10),
-
-              Container(
-                width: double.infinity,
-                height: 250,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF0F2F5),
-                  border: Border.all(
-                    color: Colors.blueGrey,
-                    width: 1,
+                  // POST CONTENT
+                  Text(
+                    widget.postContent,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.black,
+                    ),
                   ),
-                ),
-                child: CustomPaint(
-                  painter: PlaceholderPainter(),
-                ),
+
+                  // OPTIONAL IMAGE OR PLACEHOLDER
+                  if (widget.postImage != null &&
+                      widget.postImage!.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(5),
+                      child: buildPostImage(),
+                    ),
+                  ] else if (widget.showPlaceholder) ...[
+                    const SizedBox(height: 10),
+                    Container(
+                      width: double.infinity,
+                      height: 250,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF0F2F5),
+                        border: Border.all(
+                          color: Colors.blueGrey,
+                          width: 1,
+                        ),
+                      ),
+                      child: CustomPaint(
+                        painter: PlaceholderPainter(),
+                      ),
+                    ),
+                  ],
+                ],
               ),
-            ],
+            ),
 
             // LIKE, COMMENT AND SHARE
             Row(
@@ -324,7 +332,9 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                     });
                   },
                   icon: Icon(
-                    Icons.thumb_up,
+                    isLiked
+                        ? Icons.thumb_up
+                        : Icons.thumb_up_alt_outlined,
                     size: 17,
                     color: fbPrimary,
                   ),
@@ -381,9 +391,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                     color: fbDarkPrimary,
                   ),
                 ),
-
                 const SizedBox(width: 8),
-
                 Expanded(
                   child: TextField(
                     controller: commentController,
@@ -408,7 +416,6 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                     ),
                   ),
                 ),
-
                 IconButton(
                   onPressed: addComment,
                   icon: const Icon(

@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:ingalla_mobprog/widgets/newsfeed_card.dart';
+import 'package:ingalla_mobprog/screens/detail_screen.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -14,7 +15,7 @@ class NewsfeedScreen extends StatelessWidget {
         'date': '2 hours ago',
         'likes': 150,
         'profile': 'assets/images/legospiderman.jpg',
-        'image': null,
+        'image': '',
       },
       {
         'name': 'Lego Batman',
@@ -30,7 +31,6 @@ class NewsfeedScreen extends StatelessWidget {
         'date': 'Yesterday',
         'likes': 180,
         'profile': 'assets/images/spiderman.png',
-        //'image': 'assets/images/spiderman.png',
         'image': 'https://cdn4.iconfinder.com/data/icons/avatars-xmas-giveaway/128/batman_hero_avatar_comics-1024.png',
       },
       {
@@ -47,7 +47,7 @@ class NewsfeedScreen extends StatelessWidget {
         'date': '2 days ago',
         'likes': 180,
         'profile': 'assets/images/iceman.jpg',
-        'image': null,
+        'image': '',
       },
       {
         'name': 'Lightning McQueen',
@@ -55,23 +55,26 @@ class NewsfeedScreen extends StatelessWidget {
         'date': '2 days ago',
         'likes': 350,
         'profile': 'assets/images/mcqueen.jpg',
-        'image': null,
+        'image': '',
       },
+
+      // VICTOR VON DOOM POST
       {
-        'name': 'Doctor Doom',
-        'content': 'Doom rules all! ⚡',
-        'date': '3 days ago',
-        'likes': 500,
-        'profile': 'assets/images/pfpdoom.jpg',
-        'image': 'assets/images/postdoom.jpg',
+        'name': 'Victor Von Doom',
+        'content': '',
+        'date': 'October 10, 2023',
+        'likes': 2000,
+        'profile': 'https://wallpapers-clan.com/wp-content/uploads/2024/08/doctor-doom-pfp-3.jpg',
+        'image': 'https://images.thedirect.com/media/article_full/avengers-doom.jpg',
       },
+
       {
         'name': 'Red Ranger',
         'content': 'It is morphin time!',
         'date': '3 days ago',
         'likes': 280,
         'profile': 'assets/images/red ranger.jpg',
-        'image': null,
+        'image': '',
       },
       {
         'name': 'Superboy',
@@ -79,7 +82,7 @@ class NewsfeedScreen extends StatelessWidget {
         'date': '4 days ago',
         'likes': 210,
         'profile': 'assets/images/superboy.jpg',
-        'image': null,
+        'image': '',
       },
       {
         'name': 'Superman',
@@ -87,7 +90,7 @@ class NewsfeedScreen extends StatelessWidget {
         'date': '5 days ago',
         'likes': 600,
         'profile': 'assets/images/superman.jpg',
-        'image': null,
+        'image': '',
       },
     ];
 
@@ -97,14 +100,38 @@ class NewsfeedScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final post = posts[index];
 
-        return NewsfeedCard(
-          userName: post['name'],
-          postContent: post['content'],
-          date: post['date'],
-          numOfLikes: post['likes'],
-          profileImage: post['profile'],
-          postImage: post['image'],
-          showPlaceholder: false,
+        final String name = post['name'];
+        final String content = post['content'];
+        final String date = post['date'];
+        final int likes = post['likes'];
+        final String profile = post['profile'];
+        final String image = post['image'];
+
+        return GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: name,
+                  postContent: content,
+                  date: date,
+                  numOfLikes: likes,
+                  imageUrl: image,
+                  profileImageUrl: profile,
+                ),
+              ),
+            );
+          },
+          child: NewsfeedCard(
+            userName: name,
+            postContent: content,
+            date: date,
+            numOfLikes: likes,
+            profileImage: profile,
+            postImage: image.isEmpty ? null : image,
+            showPlaceholder: false,
+          ),
         );
       },
     );
